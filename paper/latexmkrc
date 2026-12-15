@@ -1,0 +1,1 @@
+$pdf_mode = 5; $bibtex_use = 2; $xelatex = "xelatex -interaction=nonstopmode -halt-on-error %O %S"; @default_files = ("main.tex");

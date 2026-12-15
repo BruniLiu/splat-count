@@ -1,0 +1,112 @@
+% 由 src/paper_tables.py 自动生成，请勿手改
+\newcommand{\CsrMaeA}{91.7}
+\newcommand{\CsrRmseA}{136.2}
+\newcommand{\CsrCiA}{77.2\text{--}107.2}
+\newcommand{\HogMaeA}{245.5}
+\newcommand{\HogFMaeA}{373.0}
+\newcommand{\PsnrA}{28.6}
+\newcommand{\SsimA}{0.776}
+\newcommand{\CsrEpochA}{70}
+\newcommand{\ConstMaeA}{306.8}
+\newcommand{\DropA}{63\%}
+\newcommand{\HogFA}{0.271}
+\newcommand{\HogChanceA}{0.235}
+\newcommand{\RecLowA}{37\%}
+\newcommand{\RecHighA}{19\%}
+\newcommand{\CsrMaeB}{9.6}
+\newcommand{\CsrRmseB}{15.2}
+\newcommand{\CsrCiB}{8.4\text{--}11.0}
+\newcommand{\HogMaeB}{54.1}
+\newcommand{\HogFMaeB}{54.1}
+\newcommand{\PsnrB}{28.5}
+\newcommand{\SsimB}{0.922}
+\newcommand{\CsrEpochB}{288}
+\newcommand{\ConstMaeB}{71.9}
+\newcommand{\DropB}{82\%}
+\newcommand{\HogFB}{0.396}
+\newcommand{\HogChanceB}{0.258}
+\newcommand{\RecLowB}{49\%}
+\newcommand{\RecHighB}{30\%}
+\newcommand{\YoloMaeA}{161.2}
+\newcommand{\YoloFMaeA}{155.4}
+\newcommand{\YoloFA}{0.552}
+\newcommand{\YoloChanceA}{0.316}
+\newcommand{\YoloSizeA}{3200}
+\newcommand{\YoloThrA}{0.001}
+\newcommand{\YoloRatioA}{1.8}
+\newcommand{\YoloRelLowA}{85\%}
+\newcommand{\YoloRelHighA}{30\%}
+\newcommand{\YoloMaeB}{47.4}
+\newcommand{\YoloFMaeB}{49.0}
+\newcommand{\YoloFB}{0.632}
+\newcommand{\YoloChanceB}{0.231}
+\newcommand{\YoloSizeB}{1280}
+\newcommand{\YoloThrB}{0.001}
+\newcommand{\YoloRatioB}{4.9}
+\newcommand{\YoloRelLowB}{121\%}
+\newcommand{\YoloRelHighB}{30\%}
+\newcommand{\TabMain}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc}\toprule
+& \multicolumn{3}{c}{Part A（182 张）} & \multicolumn{3}{c}{Part B（316 张）}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+方法 & MAE & RMSE & 相对误差 & MAE & RMSE & 相对误差\\\midrule
+恒定预测（开发集均值） & 306.8 & -- & -- & 71.9 & -- & --\\
+HOG+SVM（按 F1 选参） & 373.0 & 484.9 & 140.4\% & 54.1 & 82.5 & 58.3\%\\
+HOG+SVM（按 MAE 选参） & 245.5 & 369.8 & 64.4\% & 54.1 & 82.5 & 58.3\%\\
+YOLOv8（按 F1 选参） & 155.4 & 271.0 & 36.9\% & 49.0 & 71.7 & 55.7\%\\
+YOLOv8（按 MAE 选参） & 161.2 & 246.6 & 47.0\% & 47.4 & 68.7 & 55.6\%\\
+\textbf{CSRNet（本文训练）} & 91.7 & 136.2 & 25.5\% & 9.6 & 15.2 & 7.8\%\\
+\midrule
+MCNN（文献\cite{zhang2016mcnn}） & 110.2 & 173.2 & -- & 26.4 & 41.3 & --\\
+CSRNet（文献\cite{li2018csrnet}） & 68.2 & 115.0 & -- & 10.6 & 16.0 & --\\
+\bottomrule\end{tabular*}}
+\newcommand{\TabPre}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc}\toprule
+& \multicolumn{3}{c}{Part A} & \multicolumn{3}{c}{Part B}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+预处理 & F1 & 随机对照 & MAE & F1 & 随机对照 & MAE\\\midrule
+无预处理 & 0.203 & 0.182 & 374.3 & 0.354 & 0.238 & 71.0\\
+高斯 $3\times3$ & 0.241 & 0.215 & 358.8 & 0.370 & 0.254 & 76.3\\
+高斯 $5\times5$ & \textbf{0.258} & 0.234 & 349.9 & 0.372 & 0.259 & 78.5\\
+中值 $3\times3$ & 0.166 & 0.149 & 387.1 & 0.360 & 0.242 & 65.4\\
+双边滤波 & 0.227 & 0.201 & 360.3 & 0.356 & 0.243 & 73.3\\
+直方图均衡 & 0.203 & 0.183 & 371.4 & 0.354 & 0.233 & 64.7\\
+CLAHE & 0.201 & 0.181 & 371.4 & 0.352 & 0.229 & 63.0\\
+CLAHE+高斯 $3\times3$ & 0.240 & 0.216 & 360.7 & 0.369 & 0.245 & 69.5\\
+Otsu 前景筛选 & 0.202 & 0.174 & 375.6 & \textbf{0.388} & 0.248 & 56.1\\
+\bottomrule\end{tabular*}}
+\newcommand{\TabNoise}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc}\toprule
+数据 & 噪声 & 无预处理 & 高斯 $3\times3$ & 高斯 $5\times5$ & 中值 $3\times3$ & 双边滤波\\\midrule
+Part A & 无 & 0.192 & 0.227 & \textbf{0.242} & 0.164 & 0.214\\
+Part A & 高斯 $\sigma=20$ & 0.022 & 0.125 & \textbf{0.195} & 0.078 & 0.078\\
+Part A & 椒盐 5\% & 0.095 & 0.128 & \textbf{0.176} & 0.165 & 0.113\\
+Part B & 无 & 0.346 & 0.359 & \textbf{0.366} & 0.354 & 0.346\\
+Part B & 高斯 $\sigma=20$ & 0.185 & 0.331 & \textbf{0.358} & 0.296 & 0.298\\
+Part B & 椒盐 5\% & 0.313 & 0.320 & 0.342 & \textbf{0.351} & 0.318\\
+\bottomrule\end{tabular*}}
+\newcommand{\NoiseBCleanNone}{0.346}
+\newcommand{\NoiseBCleanGaussFive}{0.366}
+\newcommand{\NoiseBCleanMedian}{0.354}
+\newcommand{\NoiseBCleanBilateral}{0.346}
+\newcommand{\NoiseBGaussNone}{0.185}
+\newcommand{\NoiseBGaussGaussFive}{0.358}
+\newcommand{\NoiseBGaussMedian}{0.296}
+\newcommand{\NoiseBGaussBilateral}{0.298}
+\newcommand{\NoiseBSpNone}{0.313}
+\newcommand{\NoiseBSpGaussFive}{0.342}
+\newcommand{\NoiseBSpMedian}{0.351}
+\newcommand{\NoiseBSpBilateral}{0.318}
+\newcommand{\GrayN}{27}
+\newcommand{\GrayMae}{121.0}
+\newcommand{\ColorMae}{86.6}
+\newcommand{\PredDup}{797}
+\newcommand{\GtDup}{483}
+\newcommand{\PredOne}{584}
+\newcommand{\GtOne}{172}
+\newcommand{\PredOneOOne}{637}
+\newcommand{\GtOneOOne}{211}
+\newcommand{\PredFifty}{533}
+\newcommand{\GtFifty}{1006}
+\newcommand{\PredEight}{864}
+\newcommand{\GtEight}{1326}
+\newcommand{\PredTop}{2082}
+\newcommand{\GtTop}{1603}

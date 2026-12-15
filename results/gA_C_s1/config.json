@@ -1,0 +1,20 @@
+{
+ "part": "A",
+ "kind": "adaptive",
+ "name": "gA_C_s1",
+ "epochs": 500,
+ "batch": 8,
+ "crop": 400,
+ "lr": 3e-05,
+ "wd": 0.0001,
+ "val_every": 2,
+ "seed": 1,
+ "scale_aug": true,
+ "gray": 0.2,
+ "ema": 0.999,
+ "head": "iso",
+ "free": false,
+ "loss": "bayes",
+ "render": 4,
+ "overfit": 0
+}

@@ -1,0 +1,25 @@
+# 数据集与缓存：ShanghaiTech 需从官方渠道下载，不随仓库分发
+data/
+# 第三方权重与本地配置
+weights/
+# 未公开的审稿稿件，不得公开
+paper_i_draft/
+# 模型权重与大文件（体积大，单独发布）
+*.pth
+*.pt
+*.npz
+*.npy
+# LaTeX 中间文件与旧版
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.xdv
+paper/main_long.tex
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

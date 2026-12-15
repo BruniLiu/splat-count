@@ -1,0 +1,1 @@
+epoch,lr,train_loss,train_crop_mae,val_mae,val_rmse,val_bias,sec,ema_mae,ema_rmse,ema_bias

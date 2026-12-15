@@ -1,0 +1,4 @@
+A test by_F1 imgsz=1920 thr=0.001      nms=0.3 t=+0.0 MAE= 155.40 RMSE= 270.96 bias=  -71.99 P=0.652 R=0.543 F1=0.593 (chance 0.335)
+A test by_MAE imgsz=3200 thr=0.001     nms=0.2 t=+0.0 MAE= 161.18 RMSE= 246.56 bias=   -2.68 P=0.554 R=0.550 F1=0.552 (chance 0.316)
+B test by_F1 imgsz=1920 thr=0.005      nms=0.3 t=+0.0 MAE=  48.97 RMSE=  71.68 bias=   -3.27 P=0.660 R=0.643 F1=0.651 (chance 0.221)
+B test by_MAE imgsz=1280 thr=0.001     nms=0.2 t=+0.0 MAE=  47.39 RMSE=  68.71 bias=   -2.32 P=0.638 R=0.627 F1=0.632 (chance 0.231)

@@ -1,0 +1,86 @@
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.4567542545337346e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.715726831250322e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.483356619289225e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.5211596244598695e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.8584915646188165e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=64 ridge 全部特征 {'alpha': 0.1, 'MAE': 240.15023602382635}
+A P=128 ridge 全部特征 {'alpha': 0.1, 'MAE': 224.81045604288607}
+A P=192 ridge 全部特征 {'alpha': 1.0, 'MAE': 221.31540079202915}
+A P=256 ridge 全部特征 {'alpha': 1.0, 'MAE': 213.4774589806583}
+A P=256 ridge 前景 {'alpha': 0.1, 'MAE': 322.2499392494018}
+A P=256 ridge 前景+边缘 {'alpha': 1.0, 'MAE': 286.1351268052546}
+A P=256 ridge 前景+边缘+纹理 {'alpha': 0.1, 'MAE': 225.95807054996092}
+A P=256 ridge 前景+边缘+纹理+颜色与位置 {'alpha': 1.0, 'MAE': 213.4774589806583}
+A P=256 ridge 去掉 前景 {'alpha': 1.0, 'MAE': 217.08919470086093}
+A P=256 ridge 去掉 边缘 {'alpha': 1.0, 'MAE': 216.308110121427}
+A P=256 ridge 去掉 纹理 {'alpha': 100.0, 'MAE': 277.5051115682787}
+A P=256 ridge 去掉 颜色与位置 {'alpha': 0.1, 'MAE': 225.95807054996092}
+A P=256 svr {'C': 1.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 225.16642758212907}
+A P=256 svr {'C': 1.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 206.18059267820695}
+A P=256 svr {'C': 1.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 193.89795955394854}
+A P=256 svr {'C': 1.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 198.74394522774546}
+A P=256 svr {'C': 10.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 197.31916670668485}
+A P=256 svr {'C': 10.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 184.78053577544807}
+A P=256 svr {'C': 10.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 189.5907545997599}
+A P=256 svr {'C': 10.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 205.8581553413824}
+A P=256 svr {'C': 100.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 183.5877796536294}
+A P=256 svr {'C': 100.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 186.59206267926368}
+A P=256 svr {'C': 100.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 207.9232651383212}
+A P=256 svr {'C': 100.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 226.69575311351912}
+A P=256 svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 187.0043178134615}
+A P=256 svr {'C': 1000.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 210.69898039054547}
+A P=256 svr {'C': 1000.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 247.34906727515872}
+A P=256 svr {'C': 1000.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 232.63118966236118}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.750750205393615e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.5870964037721933e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.920276287454726e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.3539618254631023e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.217391864041019e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=64 ridge 全部特征 {'alpha': 0.1, 'MAE': 57.35274874264229}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0384196968971082e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0978356357327357e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0306609965482494e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.04442833048779e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0732901500887237e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=128 ridge 全部特征 {'alpha': 0.1, 'MAE': 51.4042484282443}
+B P=192 ridge 全部特征 {'alpha': 0.1, 'MAE': 48.05903778204041}
+B P=256 ridge 全部特征 {'alpha': 0.1, 'MAE': 45.89017943456425}
+B P=256 ridge 前景 {'alpha': 100.0, 'MAE': 59.8946123303043}
+B P=256 ridge 前景+边缘 {'alpha': 0.1, 'MAE': 50.371820301610654}
+B P=256 ridge 前景+边缘+纹理 {'alpha': 0.1, 'MAE': 46.22173323372454}
+B P=256 ridge 前景+边缘+纹理+颜色与位置 {'alpha': 0.1, 'MAE': 45.89017943456425}
+B P=256 ridge 去掉 前景 {'alpha': 0.1, 'MAE': 45.724514094132374}
+B P=256 ridge 去掉 边缘 {'alpha': 0.1, 'MAE': 48.09685999500269}
+B P=256 ridge 去掉 纹理 {'alpha': 0.1, 'MAE': 50.72260015522599}
+B P=256 ridge 去掉 颜色与位置 {'alpha': 0.1, 'MAE': 46.22173323372454}
+B P=256 svr {'C': 1.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 46.0758759414023}
+B P=256 svr {'C': 1.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 39.102854331265654}
+B P=256 svr {'C': 1.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 33.416029412250246}
+B P=256 svr {'C': 1.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 31.6163276344662}
+B P=256 svr {'C': 10.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 38.091950534506616}
+B P=256 svr {'C': 10.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 32.53731889408299}
+B P=256 svr {'C': 10.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 29.191588223144837}
+B P=256 svr {'C': 10.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 29.83784351467918}
+B P=256 svr {'C': 100.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 32.60204594724552}
+B P=256 svr {'C': 100.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 29.60380622739173}
+B P=256 svr {'C': 100.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 29.68603616332086}
+B P=256 svr {'C': 100.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 33.33007798348721}
+B P=256 svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 30.104482465197506}
+B P=256 svr {'C': 1000.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 29.711508023797897}
+B P=256 svr {'C': 1000.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 35.699848041936164}
+B P=256 svr {'C': 1000.0, 'gamma': 0.03, 'epsilon': 0.1, 'MAE': 34.43763006197093}

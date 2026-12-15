@@ -1,0 +1,10 @@
+# torch 2.8.0+cu128 / torchvision 0.23.0+cu128 使用系统自带版本
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==4.14.0.94  # 5.x 主包已移除 HOGDescriptor，勿升级
+scikit-learn==1.10.0
+scikit-image==0.26.0
+matplotlib==3.11.2
+h5py==3.16.0
+pillow==13.0.0
+pytest

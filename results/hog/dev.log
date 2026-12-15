@@ -1,0 +1,64 @@
+A up=1                                 nms=0.7 t=-1.0 MAE= 478.31 RMSE= 703.89 bias= -471.11 P=0.477 R=0.066 F1=0.117 (chance 0.103)
+A up=2                                 nms=0.7 t=-1.0 MAE= 374.29 RMSE= 585.45 bias= -168.54 P=0.248 R=0.172 F1=0.203 (chance 0.182)
+A up=3                                 nms=0.6 t=-1.0 MAE= 445.28 RMSE= 597.93 bias= +129.66 P=0.176 R=0.218 F1=0.195 (chance 0.175)
+A up=4                                 nms=0.6 t=-1.0 MAE= 770.91 RMSE= 914.09 bias= +611.66 P=0.124 R=0.263 F1=0.169 (chance 0.153)
+A up2_s4_m1.05                         nms=0.7 t=-1.0 MAE= 428.10 RMSE= 602.50 bias=  +29.71 P=0.234 R=0.247 F1=0.240 (chance 0.218)
+A up2_s8_m1.1                          nms=0.7 t=-1.0 MAE= 374.88 RMSE= 598.49 bias= -233.59 P=0.243 R=0.139 F1=0.177 (chance 0.158)
+A pre=none                             nms=0.7 t=-1.0 MAE= 374.29 RMSE= 585.45 bias= -168.54 P=0.248 R=0.172 F1=0.203 (chance 0.182) dMAE=+0.00 [0. 0.] dF1_ci=[0. 0.]
+A pre=gaussian3                        nms=0.7 t=-1.0 MAE= 358.77 RMSE= 562.59 bias= -133.11 P=0.279 R=0.211 F1=0.241 (chance 0.215) dMAE=-15.52 [-22.09  -8.78] dF1_ci=[0.0347 0.0413]
+A pre=gaussian5                        nms=0.7 t=-1.0 MAE= 349.90 RMSE= 548.78 bias= -121.78 P=0.294 R=0.229 F1=0.258 (chance 0.234) dMAE=-24.39 [-33.9  -14.74] dF1_ci=[0.0499 0.0599]
+A pre=median3                          nms=0.7 t=-1.0 MAE= 387.05 RMSE= 624.68 bias= -323.67 P=0.287 R=0.117 F1=0.166 (chance 0.149) dMAE=+12.76 [-5.61 31.36] dF1_ci=[-0.0413 -0.0317]
+A pre=bilateral                        nms=0.7 t=-1.0 MAE= 360.27 RMSE= 573.59 bias= -160.54 P=0.274 R=0.194 F1=0.227 (chance 0.201) dMAE=-14.03 [-19.57  -8.53] dF1_ci=[0.0213 0.0266]
+A pre=hist_eq                          nms=0.7 t=-1.0 MAE= 371.40 RMSE= 580.32 bias= -155.62 P=0.244 R=0.174 F1=0.203 (chance 0.183) dMAE=-2.89 [-7.69  2.02] dF1_ci=[-0.0018  0.0028]
+A pre=clahe                            nms=0.7 t=-1.0 MAE= 371.37 RMSE= 579.36 bias= -155.44 P=0.241 R=0.173 F1=0.201 (chance 0.181) dMAE=-2.92 [-7.58  1.55] dF1_ci=[-0.0034  0.0007]
+A pre=clahe+gaussian3                  nms=0.7 t=-1.0 MAE= 360.69 RMSE= 555.66 bias= -104.02 P=0.268 R=0.217 F1=0.240 (chance 0.216) dMAE=-13.60 [-22.94  -4.7 ] dF1_ci=[0.0338 0.0415]
+A pre=otsu_mask                        nms=0.7 t=-1.0 MAE= 375.59 RMSE= 609.95 bias= -284.72 P=0.311 R=0.149 F1=0.202 (chance 0.174) dMAE=+1.30 [-13.52  16.41] dF1_ci=[-0.0046  0.0025]
+A clean pre=none                       nms=0.7 t=-1.0 MAE= 367.93 RMSE= 558.17 bias= -182.97 P=0.241 R=0.160 F1=0.192 (chance 0.178)
+A clean pre=gaussian3                  nms=0.7 t=-1.0 MAE= 347.03 RMSE= 541.80 bias= -149.86 P=0.270 R=0.196 F1=0.227 (chance 0.210)
+A clean pre=gaussian5                  nms=0.7 t=-1.0 MAE= 338.52 RMSE= 533.75 bias= -136.93 P=0.283 R=0.212 F1=0.242 (chance 0.222)
+A clean pre=median3                    nms=0.7 t=-1.0 MAE= 379.79 RMSE= 602.76 bias= -324.07 P=0.284 R=0.115 F1=0.164 (chance 0.154)
+A clean pre=bilateral                  nms=0.7 t=-1.0 MAE= 351.83 RMSE= 555.47 bias= -170.72 P=0.262 R=0.180 F1=0.214 (chance 0.195)
+A gauss20 pre=none                     nms=0.7 t=-1.0 MAE= 524.48 RMSE= 722.67 bias= -524.48 P=0.290 R=0.012 F1=0.022 (chance 0.020)
+A gauss20 pre=gaussian3                nms=0.7 t=-1.0 MAE= 393.10 RMSE= 622.94 bias= -372.76 P=0.258 R=0.082 F1=0.125 (chance 0.116)
+A gauss20 pre=gaussian5                nms=0.7 t=-1.0 MAE= 327.59 RMSE= 551.79 bias= -220.48 P=0.261 R=0.156 F1=0.195 (chance 0.183)
+A gauss20 pre=median3                  nms=0.7 t=-1.0 MAE= 462.17 RMSE= 676.16 bias= -455.00 P=0.272 R=0.046 F1=0.078 (chance 0.071)
+A gauss20 pre=bilateral                nms=0.7 t=-1.0 MAE= 466.21 RMSE= 677.40 bias= -459.45 P=0.285 R=0.045 F1=0.078 (chance 0.071)
+A sp5 pre=none                         nms=0.7 t=-1.0 MAE= 374.72 RMSE= 601.89 bias= -332.79 P=0.170 R=0.066 F1=0.095 (chance 0.093)
+A sp5 pre=gaussian3                    nms=0.7 t=-1.0 MAE= 348.34 RMSE= 582.68 bias= -295.52 P=0.204 R=0.094 F1=0.128 (chance 0.124)
+A sp5 pre=gaussian5                    nms=0.7 t=-1.0 MAE= 325.45 RMSE= 551.39 bias= -205.86 P=0.229 R=0.143 F1=0.176 (chance 0.170)
+A sp5 pre=median3                      nms=0.7 t=-1.0 MAE= 376.90 RMSE= 600.73 bias= -323.17 P=0.285 R=0.117 F1=0.165 (chance 0.156)
+A sp5 pre=bilateral                    nms=0.7 t=-1.0 MAE= 352.00 RMSE= 579.13 bias= -277.24 P=0.171 R=0.084 F1=0.113 (chance 0.108)
+A FINAL by F1  (gaussian5)             nms=0.7 t=-1.0 MAE= 423.05 RMSE= 572.99 bias= +100.01 P=0.273 R=0.322 F1=0.295 (chance 0.270)
+A FINAL by MAE (gaussian5)             nms=0.4 t=-1.0 MAE= 328.15 RMSE= 545.92 bias= -213.37 P=0.331 R=0.202 F1=0.251 (chance 0.226)
+B up=1                                 nms=0.6 t=-1.0 MAE=  70.98 RMSE=  86.43 bias=  +25.47 P=0.323 R=0.390 F1=0.354 (chance 0.238)
+B up=2                                 nms=0.6 t=-0.6 MAE= 114.62 RMSE= 126.03 bias= +101.77 P=0.199 R=0.364 F1=0.257 (chance 0.156)
+B up=3                                 nms=0.6 t=-0.3 MAE=  87.80 RMSE=  99.18 bias=  +65.80 P=0.169 R=0.260 F1=0.205 (chance 0.116)
+B up=4                                 nms=0.7 t=-0.1 MAE=  79.07 RMSE=  91.68 bias=  +52.97 P=0.146 R=0.208 F1=0.171 (chance 0.096)
+B up1_s4_m1.05                         nms=0.6 t=-0.9 MAE=  81.53 RMSE=  94.06 bias=  +46.48 P=0.307 R=0.423 F1=0.356 (chance 0.243)
+B up1_s8_m1.1                          nms=0.6 t=-1.0 MAE=  64.45 RMSE=  84.07 bias=   +7.82 P=0.332 R=0.353 F1=0.342 (chance 0.227)
+B pre=none                             nms=0.6 t=-1.0 MAE=  70.98 RMSE=  86.43 bias=  +25.47 P=0.323 R=0.390 F1=0.354 (chance 0.238) dMAE=+0.00 [0. 0.] dF1_ci=[0. 0.]
+B pre=gaussian3                        nms=0.6 t=-1.0 MAE=  76.26 RMSE=  88.81 bias=  +38.75 P=0.326 R=0.428 F1=0.370 (chance 0.254) dMAE=+5.28 [3.83 6.7 ] dF1_ci=[0.0139 0.0191]
+B pre=gaussian5                        nms=0.6 t=-1.0 MAE=  78.47 RMSE=  90.59 bias=  +44.71 P=0.322 R=0.439 F1=0.372 (chance 0.259) dMAE=+7.49 [5.45 9.43] dF1_ci=[0.0149 0.0216]
+B pre=median3                          nms=0.6 t=-1.0 MAE=  65.41 RMSE=  83.79 bias=  +10.73 P=0.346 R=0.376 F1=0.360 (chance 0.242) dMAE=-5.57 [-6.99 -4.03] dF1_ci=[0.0037 0.0089]
+B pre=bilateral                        nms=0.6 t=-1.0 MAE=  73.31 RMSE=  87.35 bias=  +32.62 P=0.319 R=0.403 F1=0.356 (chance 0.243) dMAE=+2.33 [1.15 3.53] dF1_ci=[-0.0002  0.0047]
+B pre=hist_eq                          nms=0.6 t=-1.0 MAE=  64.66 RMSE=  83.41 bias=  +11.74 P=0.339 R=0.371 F1=0.354 (chance 0.233) dMAE=-6.32 [-7.79 -4.82] dF1_ci=[-0.0023  0.0027]
+B pre=clahe                            nms=0.6 t=-1.0 MAE=  63.05 RMSE=  83.37 bias=   +5.24 P=0.345 R=0.359 F1=0.352 (chance 0.229) dMAE=-7.93 [-9.84 -5.97] dF1_ci=[-0.0047  0.0007]
+B pre=clahe+gaussian3                  nms=0.6 t=-1.0 MAE=  69.53 RMSE=  84.15 bias=  +25.19 P=0.338 R=0.407 F1=0.369 (chance 0.245) dMAE=-1.45 [-2.31 -0.6 ] dF1_ci=[0.0127 0.0182]
+B pre=otsu_mask                        nms=0.7 t=-1.0 MAE=  56.15 RMSE=  81.90 bias=   -8.14 P=0.401 R=0.375 F1=0.388 (chance 0.248) dMAE=-14.83 [-18.52 -10.94] dF1_ci=[0.0299 0.038 ]
+B clean pre=none                       nms=0.6 t=-1.0 MAE=  64.65 RMSE=  75.46 bias=  +20.00 P=0.321 R=0.375 F1=0.346 (chance 0.233)
+B clean pre=gaussian3                  nms=0.6 t=-1.0 MAE=  68.15 RMSE=  76.32 bias=  +34.15 P=0.320 R=0.410 F1=0.359 (chance 0.252)
+B clean pre=gaussian5                  nms=0.6 t=-1.0 MAE=  69.15 RMSE=  76.68 bias=  +40.80 P=0.320 R=0.428 F1=0.366 (chance 0.263)
+B clean pre=median3                    nms=0.6 t=-1.0 MAE=  58.98 RMSE=  73.35 bias=   +6.78 P=0.345 R=0.364 F1=0.354 (chance 0.244)
+B clean pre=bilateral                  nms=0.6 t=-1.0 MAE=  66.40 RMSE=  75.43 bias=  +29.80 P=0.312 R=0.389 F1=0.346 (chance 0.241)
+B gauss20 pre=none                     nms=0.6 t=-1.0 MAE= 100.30 RMSE= 129.87 bias= -100.30 P=0.638 R=0.108 F1=0.185 (chance 0.096)
+B gauss20 pre=gaussian3                nms=0.6 t=-1.0 MAE=  63.40 RMSE=  94.14 bias=  -56.90 P=0.479 R=0.253 F1=0.331 (chance 0.200)
+B gauss20 pre=gaussian5                nms=0.6 t=-1.0 MAE=  53.60 RMSE=  71.87 bias=  -12.45 P=0.378 R=0.339 F1=0.358 (chance 0.237)
+B gauss20 pre=median3                  nms=0.6 t=-1.0 MAE=  73.65 RMSE= 105.91 bias=  -70.35 P=0.502 R=0.210 F1=0.296 (chance 0.175)
+B gauss20 pre=bilateral                nms=0.6 t=-1.0 MAE=  70.90 RMSE= 102.36 bias=  -65.15 P=0.472 R=0.217 F1=0.298 (chance 0.172)
+B sp5 pre=none                         nms=0.6 t=-1.0 MAE=  61.33 RMSE=  92.86 bias=  -47.27 P=0.414 R=0.252 F1=0.313 (chance 0.183)
+B sp5 pre=gaussian3                    nms=0.6 t=-1.0 MAE=  60.38 RMSE=  87.95 bias=  -41.42 P=0.403 R=0.265 F1=0.320 (chance 0.203)
+B sp5 pre=gaussian5                    nms=0.6 t=-1.0 MAE=  53.95 RMSE=  73.97 bias=  -17.05 P=0.370 R=0.318 F1=0.342 (chance 0.231)
+B sp5 pre=median3                      nms=0.6 t=-1.0 MAE=  58.88 RMSE=  73.08 bias=   +6.53 P=0.342 R=0.361 F1=0.351 (chance 0.245)
+B sp5 pre=bilateral                    nms=0.6 t=-1.0 MAE=  63.15 RMSE=  97.06 bias=  -53.65 P=0.445 R=0.247 F1=0.318 (chance 0.183)
+B FINAL by F1  (otsu_mask)             nms=0.6 t=-1.0 MAE=  55.44 RMSE=  81.30 bias=   -9.88 P=0.419 R=0.386 F1=0.402 (chance 0.258)
+B FINAL by MAE (otsu_mask)             nms=0.6 t=-1.0 MAE=  55.44 RMSE=  81.30 bias=   -9.88 P=0.419 R=0.386 F1=0.402 (chance 0.258)

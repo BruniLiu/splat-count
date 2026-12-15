@@ -1,0 +1,192 @@
+% 编译：latexmk（见 latexmkrc，使用 XeLaTeX）。篇幅较长的旧版保存在 main_long.tex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,caption}
+\usepackage[numbers,super,square,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace,etoolbox}
+% 英文与公式统一为 Times：有 Times New Roman 则优先，否则用开源同款 TeX Gyre Termes
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setsansfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\onehalfspacing
+\captionsetup{font=small,labelsep=quad}
+\captionsetup[table]{position=top}
+\AtBeginEnvironment{table}{\small\renewcommand{\arraystretch}{1.2}}
+\graphicspath{{../results/figures/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother % 浮动页从顶部排起
+\ctexset{section={format=\zihao{4}\heiti\raggedright},subsection={format=\zihao{-4}\heiti\raggedright}}
+\input{generated}
+\input{failure}
+\input{traditional}
+\input{recall}
+\input{ablation}
+
+\title{\heiti\zihao{3} 广场场景人群计数模型的设计与实现}
+\author{姓名：\underline{\hspace{5em}}\quad 学号：\underline{\hspace{7em}}\quad 班级：\underline{\hspace{6em}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent 针对广场场景的单幅图像人群计数，本文在 ShanghaiTech 数据集上实现并比较了 HOG+SVM 行人检测、手工特征回归、YOLOv8 检测和 CSRNet 密度图回归四种方法。传统方法部分比较了滤波、直方图均衡、Otsu 阈值与形态学等预处理，并用人头定位 F1 和随机对照检验检测结果是否可信。测试集上，CSRNet 在稀疏的 Part B 和密集的 Part A 上的 MAE 分别为 \CsrMaeB{} 和 \CsrMaeA，加入随机缩放与随机灰度增强后 Part A 降至 \ImpTestMean，远优于其他方法。按人头间距统计的召回率表明，两种检测器在间距小于 10 像素的密集人群中都基本失效，这是“一人一框”的检测路线的共同瓶颈。失败案例分析显示，密度图方法的误差主要来自极密集区域漏计、树叶纹理误判和标注不一致。
+
+\medskip
+\noindent\textbf{关键词：}人群计数；HOG 特征；图像预处理；目标检测；密度图回归
+\end{abstract}
+
+\section{引言}
+广场、车站等公共场所的人数估计是客流管理和安全预警的基础。人工清点效率低，在人群密集时误差很大，因此需要从图像中自动估计人数。难点在于：人与人相互遮挡，远处人头只有几个像素；同一幅图中近大远小；建筑、树木等背景又容易与人体混淆。
+
+一类做法逐个检测行人再计数，另一类做法回归图像特征或密度图，直接得到人数。本文围绕一个问题展开：\textbf{从稀疏到密集，各类方法分别在什么情况下失效，原因是什么？}主要工作为：（1）实现 HOG+SVM 计数流程，做预处理消融，并引入随机对照检验检测的可信度；（2）在清除了训练、测试重复图像的统一划分上，比较手工特征回归、YOLOv8 和 CSRNet；（3）按人头间距分析检测方法的失效，并分析密度图方法的失败案例。
+
+\section{相关工作}
+\textbf{检测计数。}Dalal 和 Triggs\cite{dalal2005hog}提出 HOG 特征，配合线性 SVM 在滑动窗口上检测行人，以全身轮廓为模板，遮挡时容易漏检。以 YOLO\cite{redmon2016yolo} 为代表的深度检测器用卷积网络学习特征并直接回归边框，精度大幅提高，但仍以一个框表示一个人。
+
+\textbf{回归计数。}Chan 等\cite{chan2008privacy}从前景、边缘和纹理特征回归人数，不需要逐个检测。Zhang 等\cite{zhang2016mcnn}提出多列网络 MCNN 和几何自适应高斯核密度图，并发布了 ShanghaiTech 数据集；Li 等\cite{li2018csrnet}提出以 VGG-16\cite{simonyan2015vgg} 为前端、膨胀卷积为后端的 CSRNet，在不继续降低分辨率的前提下扩大感受野。
+
+\section{方法}
+\subsection{数据与清理}
+ShanghaiTech 的 Part A 来自互联网，人群密集，训练、测试各 300、182 幅；Part B 拍摄于街头，较稀疏，各 400、316 幅。本文发现 Part A 有 6 对图像同时出现在训练集和测试集中，为避免数据泄漏，将其从训练集删除。再按人数分层抽取约 10\% 作验证集，得到 Part A 训练 265 幅、验证 29 幅，Part B 训练 360 幅、验证 40 幅。
+
+\subsection{HOG+SVM 检测计数}
+流程如图~\ref{fig:pipeline} 所示：预处理、多尺度滑动窗口检测、分数阈值、非极大值抑制（NMS），以保留的框数作为人数。检测器采用 OpenCV 预训练的行人模型，窗口为 $64\times128$ 像素。由水平、垂直梯度 $G_x,G_y$ 得到幅值与方向
+\begin{equation}
+m=\sqrt{G_x^2+G_y^2},\qquad \theta=\arctan\frac{G_y}{G_x},
+\label{eq:hog}
+\end{equation}
+以 $m$ 为权重在 $8\times8$ 单元内统计 9 个方向的直方图，按 $2\times2$ 单元做块归一化，连接成 3780 维描述子 $\mathbf{h}$，由线性 SVM 打分 $s=\mathbf{w}^{\top}\mathbf{h}+b$。图~\ref{fig:hogsvm} 显示正权重集中在头肩轮廓和腿部的竖直边缘，即检测器依赖完整的人体外形。
+
+预处理包括高斯、中值、双边滤波，直方图均衡、CLAHE，以及 Otsu 前景筛选：对平滑后的梯度幅值用 Otsu 法\cite{otsu1979}取使类间方差最大的阈值
+\begin{equation}
+t^{*}=\arg\max_{t}\ \omega_0(t)\,\omega_1(t)\,[\mu_0(t)-\mu_1(t)]^2,
+\label{eq:otsu}
+\end{equation}
+其中 $\omega_0,\omega_1$ 和 $\mu_0,\mu_1$ 为两类的像素占比和均值，再经闭、开运算得到前景掩膜，剔除前景占比不足一半的检测框。
+
+\textbf{定位评价与随机对照。}仅看计数误差，误检可能恰好抵消漏检。为此，把每个框的头部位置与标注点一对一匹配，计算精确率、召回率和 F1；再把标注点水平镜像后重新匹配，得到相同密度下随意放框的随机对照 F1。只有明显高于对照，才说明检测器真正找到了人。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{hog_pipeline.pdf}
+\caption{HOG+SVM 检测流程的中间结果。3 行依次为 Part B 测试集人数 10\%、50\%、90\% 分位处的图像。(b) Sobel 梯度幅值；(c) 平滑后的梯度幅值经 Otsu 法分割，角标为阈值；(d) 闭、开运算得到的前景掩膜；(e)(f) 不做与做前景筛选的检测结果，角标为检出框数及其中与人头匹配的框数}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{hog_svm.pdf}
+\caption{预训练线性 SVM 的权重及三类窗口的得分构成。每个单元的 9 条线段对应 9 个方向，亮度正比于数值；$\odot w^{\pm}$ 为描述子与正、负权重逐项相乘的结果，两者求和相减再加偏置即为得分。密集人群窗口含 \WinDenseHeads{} 个人头，Part B 的检测阈值为 \HogThrB}
+\label{fig:hogsvm}
+\end{figure}
+
+\subsection{手工特征回归}
+作为不做检测的传统方法，把图像切成 $P\times P$ 的块，对每块提取四组特征：前景掩膜的面积与周长，Canny 边缘密度与方向直方图，LBP 直方图与灰度共生矩阵统计量，以及颜色与纵向位置。用岭回归或 SVR 回归块内人数，各块预测之和即为整图人数。块大小与超参数由训练集和验证集上按图分组的 5 折交叉验证选定。
+
+\subsection{YOLOv8 检测计数}
+HOG+SVM 与 CSRNet 之间同时存在“手工特征与学习特征”“逐个检测与回归密度”两个差别。为把两者分开，本文另以在 COCO\cite{lin2014coco} 上预训练的 YOLOv8x\cite{jocher2023yolov8} 作为深度检测基线，只保留“人”这一类，不做微调，计数与评价方式和 HOG+SVM 相同。
+
+\subsection{密度图与 CSRNet}
+设图像中有 $N$ 个人头，位置为 $\mathbf{x}_i$，真值密度图为
+\begin{equation}
+D(\mathbf{x})=\sum_{i=1}^{N}G_{\sigma_i}(\mathbf{x}-\mathbf{x}_i),\qquad \sum_{\mathbf{x}}G_{\sigma_i}(\mathbf{x}-\mathbf{x}_i)=1 .
+\label{eq:density}
+\end{equation}
+每个核的和为 1，故 $\sum_{\mathbf{x}}D(\mathbf{x})=N$，核相互重叠也不会重复计数。按文献\cite{li2018csrnet}，Part B 取固定核 $\sigma=15$，Part A 取自适应核 $\sigma_i=0.3\,\bar d_i$，$\bar d_i$ 为到最近 3 个人头的平均距离。两种核的差别见图~\ref{fig:density}。CSRNet 的前端为 ImageNet 预训练的 VGG-16 前 10 个卷积层，后端为 6 个膨胀率为 2 的卷积层，输出 1/8 分辨率的密度图 $\hat D$。损失为
+\begin{equation}
+L=\frac{1}{BM}\sum_{b=1}^{B}\sum_{\mathbf{x}}\bigl[\hat D_b(\mathbf{x})-sD_b(\mathbf{x})\bigr]^2,
+\label{eq:loss}
+\end{equation}
+其中 $B$ 为批大小，$M$ 为输出像素数，$D_b$ 已按 $8\times8$ 块求和下采样，$s=100$ 用于避免目标值过小。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{density_maps.pdf}
+\caption{标注点与密度图。3 行依次为 Part B 测试集人数中位数处的图，以及 Part A 测试集人数中位数、90\% 分位处的图。(b) 中圆的半径为自适应 $\sigma_i$；(c)(d) 角标为密度图积分}
+\label{fig:density}
+\end{figure}
+
+\section{实验与结果分析}
+\subsection{实验设置}
+CSRNet 使用 AdamW 优化器，批大小 8，输入为 $400\times400$ 随机裁剪并水平翻转，训练 500 轮，学习率余弦衰减，以验证 MAE 最低的模型为最终模型。HOG+SVM、YOLOv8 的检测参数和特征回归的超参数都只在训练集与验证集上选定，测试集只在配置确定后评价一次。评价指标为
+\begin{equation}
+\mathrm{MAE}=\frac{1}{K}\sum_{k=1}^{K}|\hat C_k-C_k|,\qquad
+\mathrm{RMSE}=\sqrt{\frac{1}{K}\sum_{k=1}^{K}(\hat C_k-C_k)^2},
+\label{eq:metric}
+\end{equation}
+其中 $K$ 为图像数，$\hat C_k$、$C_k$ 为预测和标注人数；任务书中的 MSE 即此处的 RMSE。
+
+\subsection{预处理消融}
+结果见表~\ref{tab:pre}，各行分别重新选择阈值和 NMS 参数。在 Part B 上，Otsu 前景筛选效果最好，F1 由 0.354 升至 0.388，与随机对照的差距由 0.116 扩大到 0.140，说明它确实剔除了平坦背景上的误检，MAE 也由 71.0 降至 56.1。在 Part A 上高斯 $5\times5$ 的 F1 最高，但随机对照同步上升，说明提升主要来自检测框增多。直方图均衡和 CLAHE 几乎没有影响，因为 HOG 的块归一化已抵消了局部对比度变化。加噪后滤波的作用更明显：Part B 加高斯噪声时 F1 由 \NoiseBCleanNone{} 降至 \NoiseBGaussNone，高斯 $5\times5$ 滤波恢复到 \NoiseBGaussGaussFive；加椒盐噪声时中值滤波最好（\NoiseBSpMedian），符合其抑制脉冲噪声的原理。图~\ref{fig:filters} 进一步表明，像素保真度最高的滤波未必最有利于检测：高斯 $3\times3$ 的 PSNR 高于 $5\times5$，后者的 F1 却更高。
+
+\begin{table}[tbp]
+\centering
+\caption{预处理消融（训练集与验证集，F1 最高者加粗）}
+\label{tab:pre}
+\TabPre
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{filters.pdf}
+\caption{滤波去噪与对比度增强。样例为 Part B 验证集人数中位数处的图像局部，角标为整幅图相对无噪原图的 PSNR 与 SSIM}
+\label{fig:filters}
+\end{figure}
+
+\subsection{训练过程与改进}
+训练曲线见图~\ref{fig:curves}。Part B 的训练损失与验证误差同步下降；Part A 的验证 MAE 在约 70 轮后不再改善，出现明显过拟合。为此在 Part A 上加入权重滑动平均（EMA）、随机缩放（每个输出单元对应原图 5 至 12 像素）和概率 0.2 的随机灰度，两个随机种子的验证 MAE 均值依次为 \BaseValMean、\ScaleValMean{} 和 \ImpValMean。最终配置的测试 MAE 为 \ImpTestZero{} 和 \ImpTestOne，与原模型逐图配对的自助法 95\% 置信区间均不含 0。随机灰度针对后文发现的黑白照片误差大的问题。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{training_curves.pdf}
+\caption{CSRNet 的训练损失与验证集 MAE（对数坐标），圆点为按验证 MAE 选中的模型}
+\label{fig:curves}
+\end{figure}
+
+\subsection{方法对比}
+测试结果见表~\ref{tab:main}。CSRNet 在两个数据集上都远优于其他方法，Part B 的结果略好于原文献，Part A 则落后，部分原因是本文删去重复图像并划出验证集，训练数据更少。
+
+\begin{table}[tbp]
+\centering
+\caption{测试集计数误差。相对误差为 $|\hat C_k-C_k|/C_k$ 的平均}
+\label{tab:main}
+\TabMain
+\end{table}
+
+HOG+SVM 在 Part A 上按 MAE 选参时误差为 \HogMaeA，但定位 F1 只有 \HogFA，随机对照已达 \HogChanceA，\textbf{计数误差变小并不代表检测变好}；在 Part B 上 F1 为 \HogFB，对照为 \HogChanceB，才有实际作用。特征回归在 Part B 上的 MAE 为 \FeatSvrMaeB，好于两种检测方法；去掉纹理特征后交叉验证误差上升最多，说明人群的主要线索是密集的局部纹理而非完整轮廓。YOLOv8 的 MAE 为 \YoloMaeA{} 和 \YoloMaeB，好于 HOG+SVM，定位 F1 达 \YoloFA{} 和 \YoloFB，但仍是 CSRNet 的数倍；两种检测器都只有一个全局阈值，人少的图像误检偏多，人多的图像漏检严重。
+
+图~\ref{fig:recall} 解释了检测路线在何处失效。人头间距在 20 至 80 像素之间时，YOLOv8 在 Part A、B 上的召回率为 \RecYoloMidA{} 和 \RecYoloMidB；间距小于 10 像素时降至 \RecYoloDenseA{} 和 \RecYoloDenseB，HOG+SVM 只有 \RecHogDenseA{} 和 \RecHogDenseB。Part A 有 \DenseShareA{} 的人头处于这种状态。更强的特征提高了可分辨人群的召回，却改变不了人头只有几个像素、相互粘连时“一人一框”的失效；图~\ref{fig:hogsvm} 中密集窗口的得分仅为 \WinDenseScore，远低于阈值，也印证了这一点。密度图回归不需要逐个分离人体，因而不受此限制（图~\ref{fig:qual}）。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{recall_spacing.pdf}
+\caption{检测器在测试集上的召回率与人头间距的关系。人头间距为到最近 3 个标注点的平均距离；上：各组中与检测框匹配的人头比例；下：各组人头数及其占比}
+\label{fig:recall}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{qualitative.pdf}
+\caption{各方法在测试集上的结果。前 3 行为 Part B，后 3 行为 Part A，各按人数 10\%、50\%、90\% 分位选取；检测结果的角标为检出数（括号内为与人头匹配的个数），密度图的角标为积分}
+\label{fig:qual}
+\end{figure}
+
+\subsection{失败案例分析}
+对 CSRNet 在 Part A 上误差最大的图像进行检查，可归纳出三个因素（图~\ref{fig:failure}）。（1）\textbf{极密集区域漏计}：IMG\_8 标注 \GtEight{} 人，只预测 \PredEight{} 人，漏计集中在人头仅几个像素的密集带。（2）\textbf{背景纹理误判}：IMG\_1 和 IMG\_101 分别标注 \GtOne{} 人和 \GtOneOOne{} 人，却预测了 \PredOne{} 人和 \PredOneOOne{} 人，多计主要落在树冠和灌木上。细碎、高对比的树叶与远处人头纹理相似，黑白照片又缺少颜色线索；测试集中 \GrayN{} 幅黑白图像的 MAE 为 \GrayMae，高于彩色图像的 \ColorMae。（3）\textbf{标注不一致}：IMG\_173 在测试集中标注为 \GtDup{} 人，同一照片在训练集中却标注为 \GtDupTrain{} 人，模型的预测 \PredDup{} 更接近后者。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{failure_cases.pdf}
+\caption{CSRNet 在 Part A 上的典型失败。(d) 为预测与真值密度图之差，红色为多计、蓝色为少计；第 4 行左上角为训练集中同一照片的标注人数}
+\label{fig:failure}
+\end{figure}
+
+\section{结论}
+在统一的数据划分和评价方式下，本文比较了四种人群计数方法。HOG+SVM 在稀疏场景有一定作用，Otsu 前景筛选能减少误检，但在密集场景中定位能力接近随机；手工特征回归不依赖完整轮廓，在稀疏场景好于检测方法；YOLOv8 提高了可分辨人群的召回，但在人头间距小于 10 像素时同样失效，说明密集场景的瓶颈在于“一人一框”的表示而不仅是特征。CSRNet 在两个数据集上都远优于其他方法，数据增强又使 Part A 的误差下降约五分之一。不足在于 Part A 仍有过拟合，树叶等纹理误判尚未解决；后续可加入无人背景样本以减少纹理误判，并利用更多训练数据缓解过拟合。
+
+\bibliographystyle{gbt7714-numerical}
+\bibliography{refs}
+\end{document}
