@@ -107,10 +107,10 @@ if FEAT:
     for p in "AB":
         for k, kn in (("ridge", "Ridge"), ("svr", "Svr")):
             macro(f"Feat{kn}Mae{p}", f"{ftest[p][k]['MAE']:.1f}"); macro(f"Feat{kn}P{p}", ftest[p][k]["P"])
-        ab = {a.get("without", "+".join(a["groups"])): a["MAE"] for a in fdev[p]["ablation"]}
+        ab = {("无" + a["without"]) if "without" in a else "+".join(a["groups"]): a["MAE"] for a in fdev[p]["ablation"]}
         macro(f"FeatAll{p}", f"{fdev[p]['ridge']['MAE']:.1f}")
-        macro(f"FeatNoTex{p}", f"{ab['纹理']:.1f}"); macro(f"FeatFgOnly{p}", f"{ab['前景']:.1f}")
-        macro(f"FeatNoColor{p}", f"{ab['颜色与位置']:.1f}")
+        macro(f"FeatNoTex{p}", f"{ab['无纹理']:.1f}"); macro(f"FeatFgOnly{p}", f"{ab['前景']:.1f}")
+        macro(f"FeatNoColor{p}", f"{ab['无颜色与位置']:.1f}")
 
 rows = ev["A"]["per_image"]
 g = []

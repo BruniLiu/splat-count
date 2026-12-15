@@ -23,7 +23,6 @@
 \input{traditional}
 \input{recall}
 \input{ablation}
-\providecommand{\FeatSvrMaeB}{\textbf{待定}} % T3 测试结果生成前的占位
 
 \title{\heiti\zihao{3} 广场场景人群计数模型的设计与实现}
 % 作者信息：本地 author.tex 含学号与班级（不进仓库）；公开版（定义 \PublicVersion）只显示姓名
@@ -160,7 +159,7 @@ CSRNet 使用 AdamW 优化器，批大小 8，输入为 $400\times400$ 随机裁
 \TabMain
 \end{table}
 
-HOG+SVM 在 Part A 上按 MAE 选参时误差为 \HogMaeA，但其定位 F1 仅为 \HogFA，而随机对照已达 \HogChanceA，表明\textbf{计数误差的降低并不意味着检测性能的提升}；在 Part B 上，其 F1 为 \HogFB，随机对照为 \HogChanceB，检测器方具有实际意义。特征回归在 Part B 上的 MAE 为 \FeatSvrMaeB，优于两种检测方法；去除纹理特征后交叉验证误差上升最多，说明密集的局部纹理是人群计数的主要线索，而非完整的人体轮廓。YOLOv8 在 Part A、B 上的 MAE 分别为 \YoloMaeA{} 和 \YoloMaeB，优于 HOG+SVM，定位 F1 达到 \YoloFA{} 和 \YoloFB，但误差仍为 CSRNet 的数倍。此外，两种检测器均采用单一的全局阈值，在人数较少的图像中误检偏多，在人数较多的图像中漏检严重。
+HOG+SVM 在 Part A 上按 MAE 选参时误差为 \HogMaeA，但其定位 F1 仅为 \HogFA，而随机对照已达 \HogChanceA，表明\textbf{计数误差的降低并不意味着检测性能的提升}；在 Part B 上，其 F1 为 \HogFB，随机对照为 \HogChanceB，检测器方具有实际意义。特征回归（SVR）在 Part B 上的 MAE 为 \FeatSvrMaeB，优于两种检测方法，在 Part A 上为 \FeatSvrMaeA，与 YOLOv8 相当；去除纹理特征后交叉验证误差上升最多，说明密集的局部纹理是人群计数的主要线索，而非完整的人体轮廓。YOLOv8 在 Part A、B 上的 MAE 分别为 \YoloMaeA{} 和 \YoloMaeB，优于 HOG+SVM，定位 F1 达到 \YoloFA{} 和 \YoloFB，但误差仍为 CSRNet 的数倍。此外，两种检测器均采用单一的全局阈值，在人数较少的图像中误检偏多，在人数较多的图像中漏检严重。
 
 图~\ref{fig:recall} 给出了检测方法召回率随人头间距的变化。人头间距为 20 至 80 像素时，YOLOv8 在 Part A、B 上的召回率分别为 \RecYoloMidA{} 和 \RecYoloMidB；间距小于 10 像素时则降至 \RecYoloDenseA{} 和 \RecYoloDenseB，HOG+SVM 仅为 \RecHogDenseA{} 和 \RecHogDenseB；而 Part A 中有 \DenseShareA{} 的人头处于此类密集状态。由此可见，更强的特征能够提升可分辨人群的召回率，但当人头仅占数个像素且相互粘连时，以边框逐一表示行人的方式本身即告失效。图~\ref{fig:hogsvm} 中密集窗口的得分仅为 \WinDenseScore，远低于检测阈值，亦印证了这一点。密度图回归无需逐一分离人体，因而不受此限制（图~\ref{fig:qual}）。
 

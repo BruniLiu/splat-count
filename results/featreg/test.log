@@ -1,0 +1,4 @@
+A ridge {'alpha': 1.0} {'MAE': 205.12, 'RMSE': 297.17, 'bias': 85.25}
+A svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1} {'MAE': 160.6, 'RMSE': 238.29, 'bias': 20.5}
+B ridge {'alpha': 0.0001} {'MAE': 45.25, 'RMSE': 63.39, 'bias': 9.56}
+B svr {'C': 1000.0, 'gamma': 0.003, 'epsilon': 0.1} {'MAE': 29.39, 'RMSE': 44.39, 'bias': 3.21}

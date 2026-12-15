@@ -46,6 +46,7 @@ Test-set counting error. MAE and RMSE are in people per image; the paper calls R
 |---|---:|---:|---:|---:|
 | Constant (dev-set mean) | 306.8 | – | 71.9 | – |
 | HOG + SVM | 245.5 | 369.8 | 54.1 | 82.5 |
+| Feature regression (SVR) | 160.6 | 238.3 | 29.4 | 44.4 |
 | YOLOv8x (zero-shot) | 161.2 | 246.6 | 47.4 | 68.7 |
 | CSRNet | 91.7 | 136.2 | **9.6** | **15.2** |
 | CSRNet + scale/gray aug. + EMA | **73.5**¹ | 114.8¹ | – | – |

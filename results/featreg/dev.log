@@ -28,3 +28,205 @@ A P=64 ridge {'alpha': 0.01, 'MAE': 240.1218061305438}
 /root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.269485754879952e-08.
   return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
 A P=128 ridge {'alpha': 0.1, 'MAE': 224.81045604288607}
+A P=128 svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 173.41834133595802}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.292074962108927e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.251486984685471e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.34968683293846e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.59460025581393e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.527463559611533e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=192 ridge {'alpha': 1.0, 'MAE': 221.31540079202915}
+A P=192 svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 171.8078304057999}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.406592317238392e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.844999316830581e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.961995152072632e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.656183242943371e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.295585729456434e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=256 ridge {'alpha': 1.0, 'MAE': 213.4774589806583}
+A P=256 svr {'C': 100.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 183.5877796536294}
+A P=384 ridge {'alpha': 1.0, 'MAE': 225.38159611462765}
+A P=384 svr {'C': 100.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 190.58142064052234}
+A P=512 ridge {'alpha': 1.0, 'MAE': 228.6733420236982}
+A P=512 svr {'C': 100.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 200.1978884489542}
+A P=256 ridge 前景 {'alpha': 0.01, 'MAE': 322.249433641707}
+A P=256 ridge 前景+边缘 {'alpha': 1.0, 'MAE': 286.1351268052546}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.583290795309949e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.988467842778846e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.094666270608286e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.821030578725185e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.402192719358936e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=256 ridge 前景+边缘+纹理 {'alpha': 0.1, 'MAE': 225.95807054996092}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.759931008877174e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.057841682784783e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.225867986766389e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.98744324015388e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.328430567416945e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=256 ridge 去掉 前景 {'alpha': 1.0, 'MAE': 217.08919470086093}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0038873909934409e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1067262306596604e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0512474801771532e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0848878417846208e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.074391633437699e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=256 ridge 去掉 边缘 {'alpha': 1.0, 'MAE': 216.308110121427}
+A P=256 ridge 去掉 纹理 {'alpha': 100.0, 'MAE': 277.5051115682787}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.583290795309949e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.988467842778846e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.094666270608286e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.821030578725185e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.402192719358936e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+A P=256 ridge 去掉 颜色与位置 {'alpha': 0.1, 'MAE': 225.95807054996092}
+A 选中 {'P': 256, 'alpha': 1.0, 'MAE': 213.4774589806583} {'P': 192, 'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 171.8078304057999}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8229904252820006e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.569904785815652e-10.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.582782772375669e-11.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.569160078598088e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.750750205393615e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.5870964037721933e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.920276287454726e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.3539618254631023e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.217391864041019e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=64 ridge {'alpha': 0.1, 'MAE': 57.35274874264229}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.008553737364309e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.15078501861899e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.6438417555805245e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.36415478491881e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.277130092437801e-09.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0384196968971082e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0978356357327357e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0306609965482494e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.04442833048779e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0732901500887237e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=128 ridge {'alpha': 0.01, 'MAE': 51.387206122548726}
+B P=128 svr {'C': 100.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 28.83855699007384}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.1921039206063142e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.4138342880064556e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.1845217190730182e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.1336779454372845e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.3363970313994287e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=192 ridge {'alpha': 0.01, 'MAE': 47.98035846593529}
+B P=192 svr {'C': 1000.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 26.6736017704627}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.0378150600872686e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.017486077145804e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.252504481883079e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.952677118945758e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.3953260586704346e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=256 ridge {'alpha': 0.01, 'MAE': 45.712098244782766}
+B P=256 svr {'C': 10.0, 'gamma': 0.01, 'epsilon': 0.1, 'MAE': 29.191588223144837}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.949751162390385e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.410133034431055e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.673713836060415e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.075611728803779e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.60022026927254e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=384 ridge {'alpha': 0.01, 'MAE': 44.43407348229744}
+B P=384 svr {'C': 100.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 31.232177427354536}
+B P=512 ridge {'alpha': 0.01, 'MAE': 45.08603960285087}
+B P=512 svr {'C': 1000.0, 'gamma': 0.001, 'epsilon': 0.1, 'MAE': 34.040414678473304}
+B P=384 ridge 前景 {'alpha': 0.01, 'MAE': 59.24170186053457}
+B P=384 ridge 前景+边缘 {'alpha': 0.01, 'MAE': 49.98473227563955}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.448238103004769e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.889676905710076e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.192843464234102e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.691392222066497e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.097668396407244e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=384 ridge 前景+边缘+纹理 {'alpha': 0.01, 'MAE': 45.45380872928842}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.268887168900619e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.808864748743872e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.977901444495728e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.497605901742645e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.00437626683015e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=384 ridge 去掉 前景 {'alpha': 0.01, 'MAE': 43.89764268779173}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1522901388616447e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0875373845919967e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1031627877855499e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1016128809160364e-07.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=384 ridge 去掉 边缘 {'alpha': 0.01, 'MAE': 45.966690718533044}
+B P=384 ridge 去掉 纹理 {'alpha': 0.01, 'MAE': 49.552328998071054}
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.448238103004769e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.889676905710076e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.192843464234102e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.691392222066497e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+/root/venv_crowd/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:230: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.097668396407244e-08.
+  return linalg.solve(A, b, assume_a="pos", overwrite_a=overwrite_a)
+B P=384 ridge 去掉 颜色与位置 {'alpha': 0.01, 'MAE': 45.45380872928842}
+B 选中 {'P': 384, 'alpha': 0.01, 'MAE': 44.43407348229744} {'P': 192, 'C': 1000.0, 'gamma': 0.003, 'epsilon': 0.1, 'MAE': 26.6736017704627}
