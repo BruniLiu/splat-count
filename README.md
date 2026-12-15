@@ -10,7 +10,7 @@
 ![Ultralytics](https://img.shields.io/badge/YOLOv8-8.4-111F68)
 ![Dataset](https://img.shields.io/badge/Dataset-ShanghaiTech-2E8B57)
 
-[Results](#results) · [Key findings](#key-findings) · [Getting started](#getting-started) · [Usage](#usage) · [Paper](paper/main.pdf)
+[Results](#results) · [Key findings](#key-findings) · [Getting started](#getting-started) · [Usage](#usage) · [Paper](paper/paper.pdf)
 
 </div>
 
@@ -29,7 +29,7 @@ This repository compares four single-image crowd counting methods on **ShanghaiT
 | 🎯 | **YOLOv8x** | Modern deep detector (COCO-pretrained, person class) |
 | 🌡️ | **CSRNet** | Density-map regression; count = integral of the predicted map |
 
-> Course project for *Digital Image Processing*. The accompanying paper is written in Chinese: [`paper/main.pdf`](paper/main.pdf).
+> Course project for *Digital Image Processing*. The accompanying paper is written in Chinese: [`paper/paper.pdf`](paper/paper.pdf).
 
 ## Highlights
 
@@ -150,7 +150,7 @@ python src/evaluate.py --run csrnet_A_aug --part A --split test --ckpt best_ema.
 | `src/run_improve_A.sh` | Part A augmentation ablation (3 configs × 2 seeds) |
 | `src/run_tests.sh` | Model selection on validation, test-set evaluation, all figures and LaTeX tables |
 
-Build the paper with `cd paper && latexmk` (XeLaTeX; see `src/setup_latex.sh`).
+Build the paper with `bash paper/build.sh` (XeLaTeX; see `src/setup_latex.sh`).
 
 ## Experimental: Gaussian-primitive head
 

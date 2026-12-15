@@ -23,3 +23,7 @@ paper/main_long.tex
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# 含学号与班级的本地文件：作者信息与提交用 PDF（仓库只放公开版 paper/paper.pdf）
+paper/author.tex
+paper/main.pdf
